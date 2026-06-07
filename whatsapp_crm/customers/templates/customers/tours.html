@@ -1,0 +1,873 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TAKE AHIKE BONGO - Tour Packages</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fa;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%) !important;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand img {
+      height: 45px;
+      width: auto;
+    }
+
+    .nav-link {
+      color: #fff !important;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      margin: 0 8px;
+    }
+
+    .nav-link:hover {
+      color: #ffc107 !important;
+    }
+
+    .navbar-collapse {
+      justify-content: flex-end;
+    }
+
+    .navbar-nav {
+      margin-left: auto !important;
+    }
+
+    /* Header Section */
+    .tours-header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 80px 30px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .tours-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .tours-header p {
+      font-size: 18px;
+      opacity: 0.95;
+      margin: 0;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Main Container */
+    .tours-container {
+      max-width: 1400px;
+      margin: -50px auto 60px;
+      padding: 0 30px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Filter Buttons */
+    .filter-section {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .filter-btn {
+      padding: 10px 25px;
+      border: 2px solid #1e3c72;
+      background: white;
+      color: #1e3c72;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(30, 60, 114, 0.3);
+    }
+
+    /* Tours Grid */
+    .tours-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+
+    /* Tour Card */
+    .tour-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+      transition: all 0.4s ease;
+      animation: slideUp 0.6s ease;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tour-card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 25px 60px rgba(0,0,0,0.15);
+    }
+
+    .tour-card-image {
+      position: relative;
+      height: 250px;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 60px;
+      overflow: hidden;
+      background-size: cover !important;
+      background-position: center !important;
+    }
+
+    .tour-card-image i {
+      opacity: 0.3;
+    }
+
+    .tour-card-badge {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #ffc107;
+      color: #1e3c72;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      box-shadow: 0 4px 15px rgba(255, 193, 7, 0.3);
+    }
+
+    .tour-card-content {
+      padding: 30px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tour-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-bottom: 8px;
+    }
+
+    .tour-card-location {
+      color: #ffc107;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tour-card-price {
+      font-size: 28px;
+      font-weight: 800;
+      color: #2a5298;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .tour-card-price-label {
+      font-size: 12px;
+      color: #999;
+      font-weight: 600;
+    }
+
+    .tour-card-duration {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tour-card-description {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .tour-card-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #f0f0f0;
+    }
+
+    .highlight {
+      font-size: 13px;
+      color: #555;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .highlight i {
+      color: #22c55e;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .tour-card-button {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      text-align: center;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .tour-card-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(30, 60, 114, 0.3);
+      color: white;
+      text-decoration: none;
+    }
+
+    /* Pricing Cards */
+    .pricing-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .pricing-box {
+      background: #f8f9fa;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+      border-left: 4px solid #ffc107;
+    }
+
+    .pricing-label {
+      font-size: 11px;
+      color: #999;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .pricing-value {
+      font-size: 16px;
+      color: #1e3c72;
+      font-weight: 700;
+    }
+
+    /* No Results */
+    .no-results {
+      text-align: center;
+      padding: 60px 30px;
+      color: #999;
+    }
+
+    .no-results i {
+      font-size: 60px;
+      margin-bottom: 20px;
+      opacity: 0.3;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 50px 30px;
+      text-align: center;
+      margin-top: 80px;
+    }
+
+    footer h5 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      margin-bottom: 20px;
+    }
+
+    footer p {
+      margin: 10px 0;
+      opacity: 0.9;
+    }
+
+    footer a {
+      color: #ffc107;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .social-links a {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: #ffc107;
+      color: #1e3c72;
+    }
+
+    @media (max-width: 768px) {
+      .tours-header h1 {
+        font-size: 32px;
+      }
+
+      .tours-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .pricing-info {
+        grid-template-columns: 1fr;
+      }
+
+      .navbar-brand {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/">
+        <img src="{% static 'images/take_a_hike_logo.png' %}" alt="Take a Hike Bongo" style="height:40px; margin-right:10px;">
+        TAKE AHIKE BONGO
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="/">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/#about">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="/tours/">Tours</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="/book/">Book Now</a>
+          </li>
+          {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="/md_dashboard/">Staff</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'logout' %}?next={% url 'login' %}">Logout</a>
+          </li>
+          {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="/accounts/login/">Login</a>
+          </li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <section class="tours-header">
+    <h1>Explore Our Tour Packages</h1>
+    <p>From African safaris to exotic international adventures — discover unforgettable experiences with Take a Hike Bongo</p>
+  </section>
+
+  <!-- Tours Section -->
+  <div class="tours-container">
+    <!-- Filter Buttons -->
+    <div class="filter-section">
+      <button class="filter-btn active" data-filter="all">
+        <i class="fas fa-globe"></i> All Tours
+      </button>
+      <button class="filter-btn" data-filter="africa">
+        <i class="fas fa-tree"></i> Africa
+      </button>
+      <button class="filter-btn" data-filter="international">
+        <i class="fas fa-plane"></i> International
+      </button>
+      <button class="filter-btn" data-filter="budget">
+        <i class="fas fa-money-bill"></i> Budget Friendly
+      </button>
+    </div>
+
+    <!-- Tours Grid -->
+    <div class="tours-grid">
+      <!-- Tanzania - Tarangire -->
+      <div class="tour-card" data-category="africa">
+        <div class="tour-card-image" style="background-image: url('/static/images/481991083_18061889074939723_544172609192573411_n.jpg'); background-size: cover; background-position: center;">
+          <span class="tour-card-badge">Popular</span>
+        </div>
+        <div class="tour-card-content">
+          <h3 class="tour-card-title">Tarangire</h3>
+          <div class="tour-card-location">
+            <i class="fas fa-map-marker-alt"></i> Tanzania
+          </div>
+          <div class="tour-card-price">
+            <span>80,000 TSH</span>
+            <span class="tour-card-price-label">per person</span>
+          </div>
+          <div class="tour-card-duration">
+            <i class="fas fa-calendar"></i> March 31 - Full Day
+          </div>
+          <p class="tour-card-description">
+            Experience thrilling game drives spotting elephants and baobab trees with a picnic lunch included.
+          </p>
+          <div class="tour-card-highlights">
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Activities:</strong> Game drive, elephant spotting, baobab tours</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Includes:</strong> Transport, park fees, lunch, guiding</span>
+            </div>
+          </div>
+          <a href="/book/" class="tour-card-button">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Zanzibar Beach Getaway -->
+      <div class="tour-card" data-category="africa">
+        <div class="tour-card-image" style="background-image: url('/static/images/482353653_18062361271939723_7667899884627687587_n.jpg'); background-size: cover; background-position: center;">
+          <span class="tour-card-badge" style="background: #ffc107;">New</span>
+        </div>
+        <div class="tour-card-content">
+          <h3 class="tour-card-title">Zanzibar Beach</h3>
+          <div class="tour-card-location">
+            <i class="fas fa-map-marker-alt"></i> Tanzania
+          </div>
+          <div class="tour-card-price">
+            <span>$400 - 600K</span>
+            <span class="tour-card-price-label">3 nights</span>
+          </div>
+          <div class="tour-card-duration">
+            <i class="fas fa-calendar"></i> June 6-9, 2025
+          </div>
+          <p class="tour-card-description">
+            Island hopping adventure with dolphin sightseeing, snorkeling, and sunset boat cruises.
+          </p>
+          <div class="tour-card-highlights">
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Day 1:</strong> Stone Town exploration & beach resort</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Day 2:</strong> Mnemba Island dolphin & snorkeling</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Day 3:</strong> Spice tour & sunset cruise</span>
+            </div>
+          </div>
+          <a href="/book/" class="tour-card-button">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Dubai Desert Adventure -->
+      <div class="tour-card" data-category="international">
+        <div class="tour-card-image" style="background-image: url('/static/images/499602625_18069576073939723_5558621172584663544_n.jpg'); background-size: cover; background-position: center;">
+          <span class="tour-card-badge" style="background: #ef4444; color: white;">Hot Deal</span>
+        </div>
+        <div class="tour-card-content">
+          <h3 class="tour-card-title">Dubai Adventure</h3>
+          <div class="tour-card-location">
+            <i class="fas fa-map-marker-alt"></i> United Arab Emirates
+          </div>
+          <div class="tour-card-price">
+            <span>$1,400</span>
+            <span class="tour-card-price-label">5 days/4 nights</span>
+          </div>
+          <div class="tour-card-duration">
+            <i class="fas fa-calendar"></i> Sep 4-8, 2025
+          </div>
+          <p class="tour-card-description">
+            Desert safari, city luxury, and iconic landmarks of Dubai and beyond.
+          </p>
+          <div class="tour-card-highlights">
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Includes:</strong> Budget hotel, breakfast, transportation</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Visa:</strong> Tourist visa info provided</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Excludes:</strong> Flights & optional activities</span>
+            </div>
+          </div>
+          <a href="/book/" class="tour-card-button">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Egypt Pyramids & Nile -->
+      <div class="tour-card" data-category="international">
+        <div class="tour-card-image" style="background-image: url('/static/images/499774673_18069577777939723_8194713934351608269_n.jpg'); background-size: cover; background-position: center;">
+          <span class="tour-card-badge" style="background: #ffc107;">Classic</span>
+        </div>
+        <div class="tour-card-content">
+          <h3 class="tour-card-title">Egypt Expedition</h3>
+          <div class="tour-card-location">
+            <i class="fas fa-map-marker-alt"></i> Egypt
+          </div>
+          <div class="tour-card-price">
+            <span>$2,000</span>
+            <span class="tour-card-price-label">6 days/5 nights</span>
+          </div>
+          <div class="tour-card-duration">
+            <i class="fas fa-calendar"></i> August 8-13, 2025
+          </div>
+          <p class="tour-card-description">
+            Iconic pyramids, ancient temples, and relaxing Nile cruise through Egypt's wonders.
+          </p>
+          <div class="tour-card-highlights">
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Cairo:</strong> Colosseum, Vatican, Spanish Steps</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Luxor & Aswan:</strong> Temple tours & Nile cruise</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Visa:</strong> Egypt visa required ($50-$100)</span>
+            </div>
+          </div>
+          <a href="/book/" class="tour-card-button">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Cape Town Adventure -->
+      <div class="tour-card" data-category="africa">
+        <div class="tour-card-image" style="background-image: url('/static/images/500728458_18069578269939723_782088262575282575_n.jpg'); background-size: cover; background-position: center;">
+          <span class="tour-card-badge" style="background: #ffc107;">Scenic</span>
+        </div>
+        <div class="tour-card-content">
+          <h3 class="tour-card-title">Cape Town</h3>
+          <div class="tour-card-location">
+            <i class="fas fa-map-marker-alt"></i> South Africa
+          </div>
+          <div class="tour-card-price">
+            <span>$1,700</span>
+            <span class="tour-card-price-label">6 days/5 nights</span>
+          </div>
+          <div class="tour-card-duration">
+            <i class="fas fa-calendar"></i> October 14-19, 2025
+          </div>
+          <p class="tour-card-description">
+            Table Mountain, Cape of Good Hope, wine tastings, and stunning coastal views.
+          </p>
+          <div class="tour-card-highlights">
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Day 1-3:</strong> Table Mountain, Cape Good Hope, Sea Lion Island</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Day 4-5:</strong> Wine tasting in Stellenbosch & Garden Route</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Includes:</strong> Hotel, breakfast, transportation, tours</span>
+            </div>
+          </div>
+          <a href="/book/" class="tour-card-button">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Italy Cultural Gems -->
+      <div class="tour-card" data-category="international">
+        <div class="tour-card-image" style="background-image: url('/static/images/521555266_18075302860939723_6574009337768541400_n.jpg'); background-size: cover; background-position: center;">
+          <span class="tour-card-badge" style="background: #ffc107;">Europe</span>
+        </div>
+        <div class="tour-card-content">
+          <h3 class="tour-card-title">Italy Heritage</h3>
+          <div class="tour-card-location">
+            <i class="fas fa-map-marker-alt"></i> Italy
+          </div>
+          <div class="tour-card-price">
+            <span>$2,400</span>
+            <span class="tour-card-price-label">7 days</span>
+          </div>
+          <div class="tour-card-duration">
+            <i class="fas fa-calendar"></i> December 21-27, 2025
+          </div>
+          <p class="tour-card-description">
+            Rome, Florence, and Venice — experience Italy's cultural masterpieces and romantic canals.
+          </p>
+          <div class="tour-card-highlights">
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Rome:</strong> Colosseum, Vatican, Spanish Steps</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Venice:</strong> Gondola rides, St. Mark's Basilica</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Visa:</strong> Schengen Visa required ($70-$100)</span>
+            </div>
+          </div>
+          <a href="/book/" class="tour-card-button">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Thailand Adventure -->
+      <div class="tour-card" data-category="international">
+        <div class="tour-card-image" style="background-image: url('/static/images/522663700_18075304507939723_2738061459838415154_n.jpg'); background-size: cover; background-position: center;">
+          <span class="tour-card-badge" style="background: #ffc107;">Budget</span>
+        </div>
+        <div class="tour-card-content">
+          <h3 class="tour-card-title">Thailand</h3>
+          <div class="tour-card-location">
+            <i class="fas fa-map-marker-alt"></i> Thailand
+          </div>
+          <div class="tour-card-price">
+            <span>$1,600</span>
+            <span class="tour-card-price-label">6 days/5 nights</span>
+          </div>
+          <div class="tour-card-duration">
+            <i class="fas fa-calendar"></i> November 17-22, 2025
+          </div>
+          <p class="tour-card-description">
+            Bangkok's Grand Palace, island hopping in Phuket, and Patong Beach relaxation.
+          </p>
+          <div class="tour-card-highlights">
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Bangkok:</strong> Grand Palace, floating markets, street food</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Phuket:</strong> Island tours, beach relaxation</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Visa:</strong> Tourist visa ($30-$60)</span>
+            </div>
+          </div>
+          <a href="/book/" class="tour-card-button">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+
+      <!-- Serengeti Safari -->
+      <div class="tour-card" data-category="africa">
+        <div class="tour-card-image" style="background-image: url('/static/images/523055135_18075301348939723_4334899196703694173_n.jpg'); background-size: cover; background-position: center;">
+          <span class="tour-card-badge" style="background: #ffc107;">Safari</span>
+        </div>
+        <div class="tour-card-content">
+          <h3 class="tour-card-title">Serengeti Safari</h3>
+          <div class="tour-card-location">
+            <i class="fas fa-map-marker-alt"></i> Tanzania
+          </div>
+          <div class="tour-card-price">
+            <span>$1,100 - $1,300</span>
+            <span class="tour-card-price-label">3 days</span>
+          </div>
+          <div class="tour-card-duration">
+            <i class="fas fa-calendar"></i> April 18-21, 2026
+          </div>
+          <p class="tour-card-description">
+            Full-day game drives, witness wildlife migration, and visit Maasai communities.
+          </p>
+          <div class="tour-card-highlights">
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Activities:</strong> Game drives, predator interactions, migration</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Cultural:</strong> Maasai village visits & interactions</span>
+            </div>
+            <div class="highlight">
+              <i class="fas fa-check-circle"></i>
+              <span><strong>Includes:</strong> Transport, park fees, guides, meals</span>
+            </div>
+          </div>
+          <a href="/book/" class="tour-card-button">
+            <i class="fas fa-calendar-check"></i> Book Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h5><i class="fas fa-mountain"></i> TAKE AHIKE BONGO</h5>
+      <p><strong>We Know No Boundaries. We Go Far Together.</strong></p>
+      
+      <div class="social-links">
+        <a href="https://www.instagram.com/takeahikearusha" title="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://wa.me/255767015511" title="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+        <a href="tel:+255767015511" title="Call">
+          <i class="fas fa-phone"></i>
+        </a>
+      </div>
+
+      <p>
+        <strong>Contact Us:</strong><br>
+        📱 +255 767 015 511 / +255 783 215 899<br>
+        🌐 www.takeahikebongo.co.tz
+      </p>
+
+      <p style="margin-top: 30px; font-size: 12px; opacity: 0.8; border-top: 1px solid rgba(255,255,255,0.2); padding-top: 20px;">
+        © 2026 Take a Hike Bongo. All Rights Reserved. | <a href="/">Home</a> | <a href="/book/">Book Tour</a> | <a href="/accounts/login/">Staff</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Filter functionality
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const tourCards = document.querySelectorAll('.tour-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+
+        const filterValue = btn.dataset.filter;
+
+        tourCards.forEach(card => {
+          if (filterValue === 'all') {
+            card.style.display = 'flex';
+            card.style.animation = 'slideUp 0.6s ease';
+          } else {
+            if (card.dataset.category === filterValue) {
+              card.style.display = 'flex';
+              card.style.animation = 'slideUp 0.6s ease';
+            } else {
+              card.style.display = 'none';
+            }
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
